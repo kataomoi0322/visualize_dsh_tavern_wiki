@@ -10,3 +10,5 @@
 - Four worldbook snapshots, two foreground-frame messages, two writing-rule updates, two variable-change messages, one player identity and four other application-origin messages.
 - The presence of worldbook snapshots proves that these data were supplied in this captured request; it does not prove the retrieval algorithm, cache hits or successful obedience.
 - This is one plugin-enabled session, not a representative measurement of default DSH Tavern.
+
+Four worldbookEntrySnapshots maps contain 11, 5, 3 and 4 keys. worldbookSnapshot contains schemaVersion, text, entries, rendered; entrySnapshots values contain text, hash, rendered. These are observed runtime fields, not imported card schema or direct counts of native auto-injected entries. No values, IDs or private text are included.

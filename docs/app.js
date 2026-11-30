@@ -35,7 +35,7 @@ function glossary(){
  input.addEventListener("input",update);update();
 }
 function sources(){
- main.innerHTML='<div class="eyebrow">Evidence & scope</div><h1>研究依据</h1><p class="lead">固定源码是实现研究的基准，官方 Wiki 用于操作补充，历史资料不直接视作当前事实。</p><p class="note">Upstream commit：<a href="https://github.com/flizzywine/dsh-tavern/commit/'+D.commit+'">'+D.commit+'</a><br>本项目进行了源码及文档阅读，尚未在真实 Tavern 环境中完成运行实验。来源列表并非每个结论都已经完整追踪所有运行路径。</p><h2>源码、架构与官方资料</h2><ul class="sources">'+Object.keys(D.sources).map(k=>'<li>'+sourceLink(k)+'</li>').join("")+'</ul><h2>研究记录</h2><p><a href="https://github.com/kataomoi0322/visualize_dsh_tavern_wiki/blob/main/research/EVIDENCE.md">技术核查、风险与待验证清单 ↗</a></p><p><a href="https://github.com/kataomoi0322/visualize_dsh_tavern_wiki/blob/main/PROJECT.md">项目蓝图与 P01–P13 ↗</a></p>';
+ main.innerHTML='<div class="eyebrow">Evidence & scope</div><h1>研究依据</h1><p class="lead">固定源码是实现研究的基准，官方 Wiki 用于操作补充，历史资料不直接视作当前事实。</p><p class="note">Upstream commit：<a href="https://github.com/flizzywine/dsh-tavern/commit/'+D.commit+'">'+D.commit+'</a><br>本项目进行了源码及文档阅读，尚未在真实 Tavern 环境中完成运行实验。来源列表并非每个结论都已经完整追踪所有运行路径。</p><h2>源码、架构与官方资料</h2><ul class="sources">'+Object.keys(D.sources).map(k=>'<li>'+sourceLink(k)+'</li>').join("")+'</ul><h2>研究记录</h2><p><a href="https://github.com/kataomoi0322/visualize_dsh_tavern_wiki/blob/main/research/EVIDENCE.md">技术核查、风险与待验证清单 ↗</a></p><p><a href="https://github.com/kataomoi0322/visualize_dsh_tavern_wiki/blob/main/PROJECT.md">项目蓝图与 P01–P18 ↗</a></p>';
 }
 function goal(i){const g=D.goals[i];if(!g)return home();main.innerHTML='<a class="crumb" href="#home">首页 / 需求导航</a><div class="eyebrow">Goal-driven learning</div><h1>'+esc(g[0])+'</h1><p class="lead">'+esc(g[1])+'</p><div class="grid">'+g[2].map(id=>tile(byId(id))).join("")+'</div><p class="muted" style="margin-top:24px">你也可以直接浏览 <a href="#tree">完整知识树</a>。</p>'}
 function factTable(id){
@@ -117,7 +117,7 @@ function route(){
  else if(type==="glossary")glossary();
  else if(type==="goal")goal(+id);
  else home();
- document.body.classList.toggle("reading",type==="chapter"||type==="article");
+ document.body.classList.toggle("reading",Boolean((type==="chapter"&&L[id])||(type==="article"&&L[lessonAlias(id)])));
  main.classList.remove("page-enter");void main.offsetWidth;main.classList.add("page-enter");
  window.scrollTo({top:0,behavior:"instant"});
 }

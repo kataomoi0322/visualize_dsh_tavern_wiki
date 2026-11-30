@@ -184,6 +184,10 @@ window.LESSONS = {
       {
         "title": "6. 最小复现",
         "body": "创建 A（关键词地下室）与 B（关键词钥匙）。A 正文包含钥匙。只输入地下室，分别关闭与开启递归，再调整预算。记录实际注入结果，而非仅看条目列表。"
+      },
+      {
+        "title": "7. 真实捕获数据中的快照结构",
+        "body": "实际 DSH 侧 JSON 的 source.worldbookSnapshot 有 schemaVersion、text、entries、rendered；其 entries 元素包含 ref 和 text；worldbookEntrySnapshots 以条目引用为键，值含 text、hash、rendered。四次快照的 entrySnapshots 键数分别为 11、5、3、4。它们属于运行时快照结构，不是可直接导入的世界书格式，也不能被直接视作原生 BM25 全文注入条数。匿名观察说明资源文件、运行时快照与最终消息需要分别理解。"
       }
     ],
     "test": {
@@ -643,6 +647,10 @@ window.LESSONS = {
       {
         "title": "6. 不可由本文件推导的结论",
         "body": "maxTokens 字段不能证明窗口容量；text 字符数不等于 Token。没有 usage、缓存 hit/miss、价格或前后请求对照，不能给出真实费用或压缩效果。单个带插件的请求也不能证明所有模式的默认顺序。"
+      },
+      {
+        "title": "7. 为什么快照里有 11 个条目仍不证明上限失效",
+        "body": "在这次请求中，四个 worldbookEntrySnapshots 对象分别有 11、5、3、4 个键。快照记录的条目与原生自动路径当轮选中的全文不是同一种统计；而且此局启用了插件。必须追踪 snapshot 来源、实际文本及策略，才可以判断上限适用于什么。此处仅公开键数量和字段名称。"
       }
     ],
     "test": {
