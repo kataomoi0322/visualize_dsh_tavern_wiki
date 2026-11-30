@@ -62,3 +62,10 @@
 8. 站点：静态验证已设置；真实浏览器、手机、GitHub Pages 发布仍需执行。
 
 实验保存版本、commit、模型、设置、请求、结果、异常；日志脱敏。程序逻辑与模型遵循分开评估。
+
+## V0.6 targeted research
+- [worldbook-auto-injection.js](https://github.com/flizzywine/dsh-tavern/blob/ef7c46c111f4c075aa654100e035d4e23642b909/tavern-plugin/lib/domain/worldbook-auto-injection.js#L7-L89): native ranker activates with ignoreBudget, ranks multi-match candidates, stable sort, max five, skips oversized entries; receipts tied to epoch, versions and recently completed rounds. Plugin strategy can return references.
+- [bm25.js](https://github.com/flizzywine/dsh-tavern/blob/ef7c46c111f4c075aa654100e035d4e23642b909/tavern-plugin/lib/domain/bm25.js#L1-L66): CJK unigrams/bigrams, Latin words, k1=1.5, b=0.75, term-frequency saturation and length normalization. The browser demo reproduces scoring mathematics on a small synthetic corpus but not the entire activation engine.
+- [story-compaction.js](https://github.com/flizzywine/dsh-tavern/blob/ef7c46c111f4c075aa654100e035d4e23642b909/tavern-plugin/lib/domain/story-compaction.js#L66-L238): recent default 10, 25% window budget, volume budget 15%; older volumes only merged when over budget. [auto-compaction.js](https://github.com/flizzywine/dsh-tavern/blob/ef7c46c111f4c075aa654100e035d4e23642b909/tavern-plugin/lib/domain/auto-compaction.js#L10-L112) validates modes and thresholds, tracks baseline, suppresses no-progress repetition.
+- [ST World Info](https://docs.sillytavern.app/usage/core-concepts/worldinfo/) and [DeepSeek cache](https://api-docs.deepseek.com/zh-cn/guides/kv_cache/) consulted for generic comparison and usage explanation (2026-11-30). No live comparison or costs verified.
+- [Anonymized request case](REQUEST_CASE.md) is observed evidence for one request only. No private prompt, reasoning, conversation text, session IDs or credentials are published.
