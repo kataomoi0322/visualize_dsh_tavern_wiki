@@ -1,15 +1,34 @@
-# DSH Tavern 从入门到精通
+# Tavern Knowledge · DSH Tavern 从入门到精通
 
-独立社区科普：从玩酒馆，到理解酒馆。
+独立社区科普项目，与 DSH Tavern 官方项目无隶属关系。
 
-- [项目蓝图与 P01–P13](PROJECT.md)
-- [技术核查与待验证清单](research/EVIDENCE.md)
-- [站点源文件](docs/index.html) · [文章数据](docs/content.js)
+从玩酒馆，到理解酒馆。按问题快速找到答案，或沿 Tier 1–7 学习；核心文章提供 Quick Version / Deep Dive、例子、验证方法、关联章节及源码来源。
 
-初版包含 32 个知识节点，覆盖快速上手与 Tier 1–7，支持 Quick / Deep 切换、需求导航、知识树、搜索、相关章节和教学演示。正文为第一轮可审阅稿，尚非全部正式长文。源码核查固定在 `ef7c46c111f4c075aa654100e035d4e23642b909`；没有真实 Tavern 模型运行记录。
+## 当前交付
+- 45 个知识节点，154 个深入小节；覆盖快速上手、排错、模型与上下文、核心资源、Agent 与 Harness、功能玩法、人物卡生态、性能费用和插件生态。
+- 需求导航、可搜索知识树、FAQ、Glossary、固定版本证据、动态上下文/世界书/Tool Calling/MVU/压缩示意、假设费用与压缩回本计算器。
+- 源码研究基准 [ef7c46c](https://github.com/flizzywine/dsh-tavern/commit/ef7c46c111f4c075aa654100e035d4e23642b909)。已阅读并核对部分代码与项目文档；尚未进行真实 Tavern 运行及付费模型实测。站点内容为第一版可审阅文章，不声称全面验证全部兼容性。
 
-## Preview
-在本地运行 `python -m http.server 8000 --directory docs`，打开 http://localhost:8000/。也可直接打开 docs/index.html。GitHub Pages 可在 Settings → Pages 选择 main /docs；本次尚未启用或验证线上部署。
+## 入口
+- [项目蓝图 V0.5 与 P01–P13](PROJECT.md)
+- [研究证据与未完成验证](research/EVIDENCE.md)
+- [术语规范](GLOSSARY.md)
+- [网站入口](docs/index.html)
+- [统一文章与事实数据](docs/content.js)
 
-## Maintain
-只维护 docs/content.js 的文章内容与引用；research/EVIDENCE.md 记录验证边界。功能发生迁移时保留按职责归类的文章。无外部依赖，无后端。
+## 本地预览
+无需 npm 或后端。下载/clone 后直接打开 docs/index.html，或执行：
+
+```sh
+python -m http.server 8000 --directory docs
+```
+
+访问 http://localhost:8000/ 。
+
+静态检查：`node tests/smoke.mjs`（需要 Node.js，仅验证数据关联与脚本语法，不替代浏览器测试）。
+
+## GitHub Pages
+网站已具备静态托管所需文件；在 Settings → Pages 选择 Deploy from a branch、main、/docs 并保存。当前未更改 Repository Pages 设置，未声称线上 URL 已上线。
+
+## 维护
+文章、相关链接、术语与版本事实统一来自 docs/content.js。功能迁移时只更新可用状态与研究事实，不搬迁职责分类。研究记录说明证据等级与实验状态。网站采用原生 HTML、CSS、JavaScript，无外部框架或运行依赖。
