@@ -32,3 +32,6 @@ python -m http.server 8000 --directory docs
 
 ## 维护
 文章、相关链接、术语与版本事实统一来自 docs/content.js。功能迁移时只更新可用状态与研究事实，不搬迁职责分类。研究记录说明证据等级与实验状态。网站采用原生 HTML、CSS、JavaScript，无外部框架或运行依赖。
+
+## 手机适配
+手机宽度采用单栏正文和可展开的知识导航；搜索、Quick / Deep、交互控件及版本资料表按触屏阅读优化。桌面保留侧栏。尚需实际浏览器及 Android/iOS 真机检查。

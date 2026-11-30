@@ -13,6 +13,12 @@ function side(active){
   }).join("")||'<p class="muted">没有匹配内容</p>';
 }
 search.addEventListener("input",()=>side(location.hash.split("/")[1]));
+const mobileNav=document.getElementById("mobileNav"), navPanel=document.getElementById("navPanel");
+function setMobileNav(open){mobileNav.setAttribute("aria-expanded",String(open));navPanel.classList.toggle("is-open",open)}
+mobileNav.addEventListener("click",()=>setMobileNav(mobileNav.getAttribute("aria-expanded")!=="true"));
+navPanel.addEventListener("click",event=>{if(event.target.closest("a"))setMobileNav(false)});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&mobileNav.getAttribute("aria-expanded")==="true"){setMobileNav(false);mobileNav.focus()}});
+document.getElementById("skip").addEventListener("click",event=>{event.preventDefault();main.focus();main.scrollIntoView({block:"start"})});
 function home(){
   main.innerHTML='<section class="hero"><div><div class="eyebrow">Independent knowledge project / 0.5</div><h1>从玩酒馆，<br>到理解酒馆。</h1><p class="lead">从第一张人物卡，到理解模型真正收到的 Context。按你的问题探索，也可以从零系统学习。</p><div class="hero-actions"><a class="primary" href="#article/start">开始第一次游玩</a><a class="secondary" href="#article/token">从 Context 开始</a></div></div><div class="hero-model"><div class="eyebrow">Inside the context window</div><div class="context-stack"><div><strong>人物卡 · Worldbook</strong>角色与世界设定</div><div><strong>System Prompt · Preset</strong>生成规则</div><div class="dynamic"><strong>Guide · MVU · Tool Result</strong>按需提供的动态内容</div><div><strong>History</strong>此前的对话</div><div class="player"><strong>User</strong>我走向图书馆的地下室。</div></div><p class="muted">内容职责示意，非固定注入顺序。</p><a href="#article/assembly/deep">深入 Context Assembly ↗</a></div></section><div class="section-head"><h2>你想做什么？</h2><a href="#tree">系统知识树 →</a></div><div class="grid goal-grid">'+D.goals.map((g,i)=>'<a class="tile" href="#goal/'+i+'"><span class="index">0'+(i+1)+'</span><strong>'+esc(g[0])+'</strong><span>'+esc(g[1])+'</span><span class="arrow">→</span></a>').join("")+'</div><h2>从一个问题开始</h2><div class="faq">'+D.faq.map(([q,id])=>'<a href="#article/'+id+'">'+esc(q)+' →</a>').join("")+'</div><div class="section-head"><h2>完整学习路线</h2><a href="#tree">全部 '+D.articles.length+' 个节点 →</a></div><p class="muted">Tier 是推荐顺序，Quick / Deep 切换决定阅读深度。每篇文章都可以直接打开。</p><div class="grid">'+D.tiers.slice(1).map((t,i)=>'<a class="tile" href="#tier/'+(i+1)+'"><span class="index">TIER 0'+(i+1)+'</span><strong>'+esc(t)+'</strong><span>'+D.articles.filter(a=>a.tier===i+1).length+' 个知识节点</span></a>').join("")+'</div><p class="note">研究基准为固定 upstream commit。源码与项目文档已分级记录；没有连接真实 Tavern 对局或付费模型进行实验。<a href="#sources">查看证据与局限</a>。</p>';
 }
@@ -34,9 +40,9 @@ function sources(){
 function goal(i){const g=D.goals[i];if(!g)return home();main.innerHTML='<a class="crumb" href="#home">首页 / 需求导航</a><div class="eyebrow">Goal-driven learning</div><h1>'+esc(g[0])+'</h1><p class="lead">'+esc(g[1])+'</p><div class="grid">'+g[2].map(id=>tile(byId(id))).join("")+'</div><p class="muted" style="margin-top:24px">你也可以直接浏览 <a href="#tree">完整知识树</a>。</p>'}
 function factTable(id){
  const rows=D.facts[id];if(!rows)return "";
- return '<section><h2>版本相关事实</h2><p class="muted">基于固定 commit；此表只描述已阅读的源码或文档，不等于实机验证。</p><div class="table-wrap"><table><thead><tr><th>项目</th><th>源码中的值或行为</th><th>来源</th></tr></thead><tbody>'+rows.map(([k,v,s])=>'<tr><td>'+esc(k)+'</td><td>'+esc(v)+'</td><td>'+sourceLink(s)+'</td></tr>').join("")+'</tbody></table></div></section>';
+ return '<section><h2>版本相关事实</h2><p class="muted">基于固定 commit；此表只描述已阅读的源码或文档，不等于实机验证。</p><div class="table-wrap"><table><thead><tr><th>项目</th><th>源码中的值或行为</th><th>来源</th></tr></thead><tbody>'+rows.map(([k,v,s])=>'<tr><td data-label="项目">'+esc(k)+'</td><td data-label="值或行为">'+esc(v)+'</td><td data-label="来源">'+sourceLink(s)+'</td></tr>').join("")+'</tbody></table></div></section>';
 }
-function pluginTable(){return '<div class="table-wrap"><table><thead><tr><th>项目</th><th>用途</th><th>生态</th><th>核实状态</th></tr></thead><tbody>'+D.plugins.map(p=>'<tr><td><a href="'+esc(p.url)+'">'+esc(p.title)+' ↗</a></td><td>'+esc(p.purpose)+'</td><td>'+esc(p.ecosystem)+'</td><td>'+esc(p.status)+'</td></tr>').join("")+'</tbody></table></div>'}
+function pluginTable(){return '<div class="table-wrap"><table><thead><tr><th>项目</th><th>用途</th><th>生态</th><th>核实状态</th></tr></thead><tbody>'+D.plugins.map(p=>'<tr><td data-label="项目"><a href="'+esc(p.url)+'">'+esc(p.title)+' ↗</a></td><td data-label="用途">'+esc(p.purpose)+'</td><td data-label="生态">'+esc(p.ecosystem)+'</td><td data-label="核实状态">'+esc(p.status)+'</td></tr>').join("")+'</tbody></table></div>'}
 function numeric(id,caption,value,step="1"){return '<label for="'+id+'">'+esc(caption)+'<input id="'+id+'" type="number" min="0" step="'+step+'" value="'+value+'"></label>'}
 function num(id){const v=Number(document.getElementById(id).value);return Number.isFinite(v)?Math.max(0,v):0}
 function contextDemo(d,a){
@@ -97,6 +103,7 @@ function article(id,deep=false){
  demo(a);
 }
 function route(){
+ setMobileNav(false);
  const [type,id,depth]=location.hash.slice(1).split("/");
  document.title="Tavern Knowledge · 从玩酒馆，到理解酒馆";
  side(type==="article"?id:"");

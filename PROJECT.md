@@ -31,3 +31,6 @@ Evergreen knowledge / DSH implementation / feature reference. Categorize by purp
 
 ## Implementation decisions
 Static HTML/CSS/JS in docs/ avoids dependencies and backend; article data in docs/content.js is canonical. Hash navigation supports GitHub Pages project subpaths and direct linking. No deployment enabled in this pass. Initial short article drafts combine some planned subchapters; full-length chapters remain future work.
+
+## Responsive design
+Mobile support is a required deliverable. Collapse the knowledge sidebar into an explicit touch-friendly navigation/search control, keep reading and interactive demos within the viewport, preserve deep links and desktop navigation. Verify on real mobile browsers before declaring device compatibility.
