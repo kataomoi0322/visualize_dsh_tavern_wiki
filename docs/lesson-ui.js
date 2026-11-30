@@ -33,33 +33,65 @@ function renderChapter(id,deep=false){
  if(!l){main.innerHTML=bread+'<div class="eyebrow">Chapter '+esc(id)+' · 初稿</div><h1>'+esc(n.title)+'</h1><div class="note">这一章的完整 V0.6 教学内容仍待细化。下面保留原始目标与现有参考文章，避免把引用当作完成。</div>'+outlineDetail(n)+'<h2>已有相关内容</h2><div class="grid">'+n.articles.map(x=>tile(byId(x))).join("")+'</div>'+chapterFooter(n,null);return}
  const mode='<div class="lesson-toolbar"><div class="tabs lesson-tabs" role="group" aria-label="阅读深度"><button id="lessonQuick" aria-pressed="'+!deep+'">快速理解</button><button id="lessonDeep" aria-pressed="'+deep+'">深入研究</button></div><div class="lesson-options">'+readFocusButton()+'</div></div>';
  const sources='<details class="outline-detail"><summary>研究来源与验证边界</summary><p>'+esc(l.limits)+'</p><ul class="sources">'+l.sources.map(s=>'<li><a href="'+esc(s.url)+'">'+esc(s.title)+' ↗</a></li>').join("")+'</ul></details>';
- const sections=deep?'<details class="outline-detail" open><summary>本章目录 · '+l.deep.length+' 节</summary><div class="section-toc">'+l.deep.map((s,i)=>'<button data-section="'+i+'">'+esc(s.title)+'</button>').join("")+'</div></details><div class="deep-sections">'+l.deep.map((s,i)=>'<section id="lesson-section-'+i+'"><h2>'+esc(s.title)+'</h2><p>'+esc(s.body)+'</p></section>').join("")+'</div>':'<div id="guided" class="guided-lesson"></div>';
+ const sections=renderLessonSections(id,l,deep);
  const factId=id==="2.2.6"?"worldbook":id==="6.3"?"compact":null;
- main.innerHTML=bread+'<div class="eyebrow">Chapter '+esc(id)+' · V0.6 教学样板</div><h1>'+esc(l.question)+'</h1><p class="lead lesson-title">'+esc(n.title)+'</p>'+mode+'<div class="lesson-outcome"><span>学完这一节，你能够</span><strong>'+esc(l.outcome)+'</strong></div><article class="article lesson-body">'+sections+(deep&&l.code?'<h2>示意 JSON</h2><pre class="code-sample">'+esc(l.code)+'</pre>':'')+(l.lab?'<section id="lessonLab" class="demo lab"></section>':'')+(factId&&deep?factTable(factId):'')+'<section id="lessonCheck" class="self-check"></section>'+sources+outlineDetail(n)+chapterFooter(n,l)+'</article>';
+ main.innerHTML=bread+'<div class="eyebrow">Chapter '+esc(id)+' · V0.6 教学样板</div><h1>'+esc(l.question)+'</h1><p class="lead lesson-title">'+esc(n.title)+'</p>'+mode+'<div class="lesson-outcome"><span>学完这一节，你能够</span><strong>'+esc(l.outcome)+'</strong></div><article class="article lesson-body">'+sections+(deep&&l.code?'<h2>示意 JSON</h2><pre class="code-sample">'+esc(l.code)+'</pre>':'')+(factId&&deep?factTable(factId):'')+'<section id="lessonCheck" class="self-check"></section>'+sources+outlineDetail(n)+chapterFooter(n,l)+'</article>';
  document.getElementById("lessonQuick").onclick=()=>location.hash=chapterHref(id,false);document.getElementById("lessonDeep").onclick=()=>location.hash=chapterHref(id,true);
  bindFocus();
- if(!deep)guided(l,id);else main.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>document.getElementById("lesson-section-"+b.dataset.section).scrollIntoView({block:"start",behavior:"auto"}));
+ if(deep)main.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>document.getElementById("lesson-section-"+b.dataset.section).scrollIntoView({block:"start",behavior:"auto"}));
  const lab=document.getElementById("lessonLab");if(lab){if(l.lab==="context")contextLab(lab);else if(l.lab==="bm25")bm25Lab(lab);else if(l.lab==="world")worldLab(lab);else if(l.lab==="compact")compactLab(lab);else if(l.lab==="trace")traceLab(lab)}
+ const capacity=document.getElementById("capacityLab");if(capacity)capacityLab(capacity);
  selfCheck(l.test);
 }
-function guided(l,id){
- const el=document.getElementById("guided");let step=0;try{step=Math.min(l.quick.length-1,Math.max(0,parseInt(sessionStorage.getItem("lesson:"+id)||"0")||0))}catch{}
- let expanded=false;
- function paint(){
-  const s=l.quick[step];el.innerHTML='<div class="guide-top"><span>快速理解</span><span>'+String(step+1).padStart(2,"0")+' / '+String(l.quick.length).padStart(2,"0")+'</span></div><div class="lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+l.quick.length+'" aria-valuenow="'+(step+1)+'"><span style="width:'+((step+1)/l.quick.length*100)+'%"></span></div>'+(expanded?'<div class="quick-all">'+l.quick.map((x,i)=>'<section><h2>'+esc((i+1)+". "+x.title)+'</h2><p>'+esc(x.body)+'</p></section>').join("")+'</div>':'<div class="lesson-step page-enter" tabindex="-1"><h2>'+esc(s.title)+'</h2><p>'+esc(s.body)+'</p></div>')+'<div class="step-controls"><button id="stepPrev" '+(step===0?'disabled':'')+'>← 上一步</button><button id="stepNext" class="primary-button">'+(step===l.quick.length-1?(l.lab?"开始实验 →":"进行自测 →"):"下一步 →")+'</button></div><button id="allQuick" class="text-button">'+(expanded?"逐步阅读":"一次展开全文")+'</button>';
-  document.getElementById("stepPrev").onclick=()=>move(-1);document.getElementById("stepNext").onclick=()=>{if(step<l.quick.length-1)move(1);else (document.getElementById("lessonLab")||document.getElementById("lessonCheck")).scrollIntoView({block:"start",behavior:"auto"})};document.getElementById("allQuick").onclick=()=>{expanded=!expanded;paint()};
- }
- function move(delta){step=Math.min(l.quick.length-1,Math.max(0,step+delta));try{sessionStorage.setItem("lesson:"+id,String(step))}catch{}paint();const next=el.querySelector(".lesson-step");if(next)next.focus({preventScroll:true})}
- paint();
+// A lesson is a continuous article. Interaction belongs to the mechanism being explained.
+const labPlacement={
+ "1.2":[0,0], "2.2.1":[1,1], "2.2.2":[2,4], "2.2.3":[2,3],
+ "2.2.4":[1,3], "6.3":[1,2], "3.7.6":[1,2]
+};
+function renderLessonSections(id,l,deep){
+ const list=deep?l.deep:l.quick;
+ const at=(labPlacement[id]||[0,0])[deep?1:0];
+ const toc=deep?'<details class="outline-detail" open><summary>本章目录 · '+list.length+' 节</summary><div class="section-toc">'+list.map((s,i)=>'<button data-section="'+i+'">'+esc(s.title)+'</button>').join("")+'</div></details>':"";
+ return toc+'<div class="'+(deep?"deep-sections":"quick-sections")+'">'+list.map((s,i)=>'<section class="reading-section" id="lesson-section-'+i+'"><h2>'+esc(s.title)+'</h2><p>'+esc(s.body)+'</p></section>'+(l.lab&&i===at?'<section id="lessonLab" class="demo lab"></section>':"")+(id==="1.2"&&i===(deep?2:2)?'<section id="capacityLab" class="demo lab"></section>':"")).join("")+'</div>';
 }
 function selfCheck(t){const el=document.getElementById("lessonCheck");if(!el||!t)return;el.innerHTML='<div class="eyebrow">Try it / 自测</div><h2>'+esc(t.question)+'</h2><div class="quiz-options">'+t.options.map((s,i)=>'<button data-choice="'+i+'">'+esc(s)+'</button>').join("")+'</div><p id="quizResult" role="status" class="muted">选择一个答案，检查是否理解本章关键点。</p>';el.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{el.querySelectorAll("[data-choice]").forEach(x=>x.classList.remove("correct","incorrect"));const ok=Number(b.dataset.choice)===t.answer;b.classList.add(ok?"correct":"incorrect");document.getElementById("quizResult").textContent=(ok?"正确。":"再想一想。")+t.explanation})}
+const contextHistory=[
+ ["你好，你是谁？","我叫艾琳，是银月图书馆的管理员。"],
+ ["地下室收藏了什么？","那里收藏着不对外借阅的禁书。"],
+ ["你可以带我进去吗？","可以，我答应带你去参观。"]
+];
+function buildContextExample({card=false,world=false,preset=false,tool=false,turns=0}={}){
+ const messages=[];const instructions=[];
+ if(card)instructions.push({source:"人物卡",text:"你是银月图书馆管理员艾琳。"});
+ if(preset)instructions.push({source:"预设",text:"使用第三人称，保持悬疑节奏。"});
+ if(instructions.length)messages.push({role:"system",parts:instructions});
+ if(world)messages.push({role:"user",parts:[{source:"世界书 · 应用提供",text:"地下室存放禁书，只有管理员有钥匙。"}]});
+ for(const [u,v] of contextHistory.slice(0,turns)){
+  messages.push({role:"user",parts:[{source:"历史 · 玩家",text:u}]},{role:"assistant",parts:[{source:"历史 · 模型",text:v}]});
+ }
+ messages.push({role:"user",parts:[{source:"本轮 · 玩家",text:"你能带我去地下室吗？"}]});
+ if(tool)messages.push({role:"assistant",parts:[{source:"Tool Call",text:"查询钥匙保管状态（教学工具）"}]},{role:"tool",parts:[{source:"Tool Result",text:"钥匙目前由管理员保管。"}]});
+ return messages;
+}
 function contextLab(el){
- const parts=[["人物设定","system","艾琳是银月图书馆管理员。","有了身份，模型可以按角色回答。"],["世界书","user","地下室存放禁书，只有管理员有钥匙。","模型取得了虚构世界的具体事实。"],["对话历史","assistant","上次艾琳答应带玩家查看地下室。","模型能够联系之前的约定。"],["预设","system","使用第三人称，保持悬疑节奏。","可复用写作要求影响表达方式。"],["工具结果","tool","钥匙状态：由管理员保管。","工具执行结果也会成为后续上下文。"]];
- let flags=[false,false,false,false,false];const possible=["我不知道你所指的是哪一座图书馆。","艾琳是管理员，她可能知道地下室在哪里。","艾琳知道地下室藏有禁书。","艾琳记得之前的约定，可以带你前往地下室。","艾琳压低声音，示意你跟她走。","艾琳确认钥匙仍由她保管，随后领你前往地下室。"];
- el.innerHTML='<div class="eyebrow">Experiment 01</div><h3>从空白 Context 开始</h3><p class="muted">每次添加一个信息来源，观察请求结构与示意回复。不是模型实时输出，也不是 DSH 固定注入位置。</p><div id="ctx-controls" class="lab-controls"></div><div id="ctx-messages"></div><div class="lab-reply"><small>示意回复</small><p id="ctx-reply"></p></div><p class="muted" id="ctx-note"></p><a href="#chapter/3.7.6/deep">对照一次真实请求的结构 →</a>';
- const controls=el.querySelector("#ctx-controls");controls.innerHTML=parts.map((p,i)=>'<label class="toggle-label"><input type="checkbox" data-i="'+i+'"> '+esc(p[0])+'</label>').join("");
- function paint(){const list=parts.filter((_,i)=>flags[i]);el.querySelector("#ctx-messages").innerHTML=(list.length?list.map(p=>'<div class="msg page-enter"><small>'+esc(p[1]+" · "+p[0])+'</small>'+esc(p[2])+'</div>').join(""):'<div class="msg dim">没有额外应用层资料</div>')+'<div class="msg"><small>User · 本轮输入</small>图书馆的地下室在哪里？</div>';const last=flags.lastIndexOf(true);const answer=last===-1?possible[0]:flags[0]&&flags[1]&&flags[2]&&flags[3]&&flags[4]?possible[5]:list.map(p=>p[3]).join(" ");el.querySelector("#ctx-reply").textContent=answer;el.querySelector("#ctx-note").textContent=list.length+" 个附加信息来源；实际 Token 数需 tokenizer 或 usage。"}
- controls.addEventListener("change",e=>{if(e.target.matches("input")){flags[Number(e.target.dataset.i)]=e.target.checked;paint()}});paint();
+ el.innerHTML='<div class="eyebrow">互动图解 · Context Assembly</div><h3>模型这一轮到底看到了什么？</h3><p class="muted">改变左侧信息来源，观察右侧消息实际增加或移除。教学用通用消息结构，非 DSH 固定请求顺序。</p><div class="mechanism-grid"><div class="mechanism-inputs"><h4>信息来源</h4><div id="ctx-controls" class="source-controls">'+[["card","人物卡"],["world","世界书"],["preset","预设"],["tool","一次工具调用及返回"]].map(([key,label])=>'<label class="toggle-label"><input type="checkbox" data-key="'+key+'"> '+label+'</label>').join("")+'</div><label for="ctx-turns" class="history-label">历史对话 <strong id="ctx-turn-label">0 轮</strong></label><input id="ctx-turns" type="range" min="0" max="3" value="0"><button type="button" id="ctx-reset" class="text-button">清空额外信息</button></div><div class="mechanism-result"><div class="mechanism-heading"><h4>模型接收的 Context</h4><span id="ctx-count" class="muted"></span></div><div id="ctx-messages" class="message-stack"></div></div></div><div id="ctx-insight" class="lab-reply" role="status"></div><p class="muted">Role 是消息协议中的角色，来源是信息从哪里取得。例子中的两条 System 指令合并为一条示意消息；工具调用与返回是一对历史信息。模型实际使用这些信息的效果不作保证。</p><a href="#chapter/3.7.6/deep">对照真实请求的结构 →</a>';
+ const flags={card:false,world:false,preset:false,tool:false,turns:0};
+ function paint(){
+  const m=buildContextExample(flags);
+  el.querySelector("#ctx-messages").innerHTML=m.map(x=>'<div class="msg role-'+x.role+'"><small>'+esc(x.role.toUpperCase())+'</small>'+x.parts.map(p=>'<div class="context-part"><span>'+esc(p.source)+'</span><div>'+esc(p.text)+'</div></div>').join("")+'</div>').join("");
+  el.querySelector("#ctx-turn-label").textContent=flags.turns+" 轮";
+  el.querySelector("#ctx-count").textContent=m.length+" 条 Message";
+  const facts=[];if(flags.card)facts.push("有了角色身份");if(flags.world)facts.push("知道地下室的世界设定");if(flags.turns)facts.push("可参考 "+flags.turns+" 轮对话（"+flags.turns*2+" 条历史消息）");if(flags.preset)facts.push("获得叙事要求");if(flags.tool)facts.push("得到钥匙状态的工具返回");
+  el.querySelector("#ctx-insight").innerHTML='<small>你改变了什么？</small><p>'+esc(facts.length?facts.join("；")+"。":"只有本轮玩家问题，没有额外应用层设定。模型无法从本例获得艾琳与地下室的专属资料。")+'</p>';
+ }
+ el.addEventListener("input",e=>{if(e.target.dataset.key)flags[e.target.dataset.key]=e.target.checked;else if(e.target.id==="ctx-turns")flags.turns=Number(e.target.value);paint()});
+ el.querySelector("#ctx-reset").onclick=()=>{for(const key of ["card","world","preset","tool"])flags[key]=false;flags.turns=0;el.querySelectorAll("[data-key]").forEach(x=>x.checked=false);el.querySelector("#ctx-turns").value=0;paint()};
+ paint();
+}
+function capacityLab(el){
+ el.innerHTML='<div class="eyebrow">互动图解 · Context Window</div><h3>历史增加时，剩余空间怎么变？</h3><p class="muted">假设窗口 128k Token，固定背景 20k，每轮历史增加 2k。数字独立于上面的短文字示例，不是 tokenizer 实测。</p><label for="cap-turns" class="history-label">已保存的历史 <strong id="cap-rounds"></strong></label><input id="cap-turns" type="range" min="0" max="60" value="0"><div class="capacity-meter" aria-label="示意上下文窗口"><span class="capacity-fixed"></span><span id="cap-history" class="capacity-history"></span></div><div class="capacity-legend"><span>固定背景 · 20k</span><span id="cap-legend-history"></span><span id="cap-free"></span></div><p id="cap-result" class="lab-reply" role="status"></p><p class="muted">满窗口示意为超出容量；真实模型可能还有独立输出限制、保留预算及历史筛选。保存的原始历史无需全部同时进入模型。</p><a href="#chapter/6.3">了解 Compact 如何管理有效历史 →</a>';
+ function paint(){const turns=Number(el.querySelector("#cap-turns").value),history=turns*2,used=20+history,free=Math.max(0,128-used);el.querySelector("#cap-rounds").textContent=turns+" 轮";el.querySelector("#cap-history").style.width=Math.min(108,history)/128*100+"%";el.querySelector("#cap-legend-history").textContent="历史 · "+history+"k";el.querySelector("#cap-free").textContent="剩余 · "+free+"k";el.querySelector("#cap-result").textContent=used>128?"假设输入 "+used+"k，超过窗口 "+(used-128)+"k。需要减少有效输入，不能直接继续增加历史。":"假设输入 "+used+"k / 128k，剩余 "+free+"k。输入增长会减少可用空间，但实际输出上限还取决于模型。";}
+ el.querySelector("#cap-turns").addEventListener("input",paint);paint();
 }
 const W=[
 {title:"地下室",keys:["地下室","禁书"],content:"银月图书馆地下室收藏禁书，钥匙由艾琳保管。",cost:120},

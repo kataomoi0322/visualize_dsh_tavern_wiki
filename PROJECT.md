@@ -5,7 +5,7 @@ Goal: non-official interactive DSH Tavern education. Dual navigation: goal-drive
 ## P01–P18
 1. P01 Goal-driven navigation: no mandatory learning path.
 2. P02 Quick / Deep reading depth, shared evidence.
-3. P03 Useful interactive diagrams, not decoration.
+3. P03 Interactive visualization of knowledge: readers manipulate inputs, conditions, quantities or state and observe the resulting mechanism. Ordinary navigation, paging, cards and animations do not count as a teaching experiment.
 4. P04 Traceable source and version for implementation claims.
 5. P05 Natural terms; retain English when useful.
 6. P06 Consistent minimal glossary.
@@ -18,7 +18,7 @@ Goal: non-official interactive DSH Tavern education. Dual navigation: goal-drive
 13. P13 Terminology minimalism: explain behavior in plain language. Foreground Frame only when discussing source; no invented replacement jargon.
 14. P14 Learning Outcome: each lesson must enable a concrete explanation, prediction or action.
 15. P15 Progressive Learning: connect prior knowledge to the next problem; preserve optional paths.
-16. P16 Learning by Doing: use relevant interactive examples and realistic verification steps.
+16. P16 Learning by Doing: use relevant inline interactive examples and realistic verification steps; show the causal relationship between inputs and results. Quick Version is continuous, scannable prose, not mandatory flash cards.
 17. P17 Implementation Depth: explain actual data structures, flow, algorithms where relevant, design reasons, limits and evidence.
 18. P18 Explain the Why: explain the problem, motivation and consequences of implementation choices.
 
@@ -43,6 +43,6 @@ Mobile support is a required deliverable. Collapse the knowledge sidebar into an
 ## V0.6 acceptance contract
 The user-supplied full outline is retained in CURRICULUM.md (68 numbered headings, 388 list entries, plus field and prompt tables). Existing article IDs remain stable; mapping in docs/outline.js is a cross-reference, not coverage certification. Do not silently delete or merge learning objectives. P19 is a proposed principle, not yet explicitly approved; retaining the original outline is part of the requested correction.
 
-Each reviewed sample must have a concrete outcome, a guided Quick lesson, a mechanism-focused Deep Dive, relevant examples, source/verification limits, a practical self-check, prerequisites and next-step links. Full coverage requires per-objective evidence; placeholders and links do not count. User-provided request examples must be sanitized and limited to necessary structural metadata; no raw prompts, private story, credentials, reasoning or session identifiers in the public repository.
+Each reviewed sample must have a concrete outcome, a continuous, scannable Quick lesson, a mechanism-focused Deep Dive, relevant examples, source/verification limits, a practical self-check, prerequisites and next-step links. Full coverage requires per-objective evidence; placeholders and links do not count. User-provided request examples must be sanitized and limited to necessary structural metadata; no raw prompts, private story, credentials, reasoning or session identifiers in the public repository.
 
 UI: Apple-inspired restrained visual hierarchy, mobile first, large touch targets, visible reading state, optional focus mode, no autoplay, short interruptible transitions, prefers-reduced-motion support. Do not claim ADHD suitability without user testing.
