@@ -34,7 +34,7 @@ window.OUTLINE = {
       "articles": [
         "token"
       ],
-      "state": "draft"
+      "state": "sample"
     },
     {
       "id": "1.3",
@@ -94,7 +94,7 @@ window.OUTLINE = {
       "articles": [
         "card"
       ],
-      "state": "draft"
+      "state": "group"
     },
     {
       "id": "2.1.1",
@@ -213,7 +213,7 @@ window.OUTLINE = {
       "articles": [
         "worldbook"
       ],
-      "state": "draft"
+      "state": "group"
     },
     {
       "id": "2.2.1",
@@ -228,7 +228,7 @@ window.OUTLINE = {
       "articles": [
         "worldbook"
       ],
-      "state": "draft"
+      "state": "sample"
     },
     {
       "id": "2.2.2",
@@ -249,7 +249,7 @@ window.OUTLINE = {
         "worldbook",
         "world-strategy"
       ],
-      "state": "draft"
+      "state": "sample"
     },
     {
       "id": "2.2.3",
@@ -266,7 +266,7 @@ window.OUTLINE = {
         "world-strategy",
         "compat"
       ],
-      "state": "draft"
+      "state": "sample"
     },
     {
       "id": "2.2.4",
@@ -286,7 +286,7 @@ window.OUTLINE = {
         "world-strategy",
         "worldbook"
       ],
-      "state": "draft"
+      "state": "sample"
     },
     {
       "id": "2.2.5",
@@ -303,7 +303,7 @@ window.OUTLINE = {
         "world-strategy",
         "compat"
       ],
-      "state": "draft"
+      "state": "sample"
     },
     {
       "id": "2.2.6",
@@ -314,7 +314,7 @@ window.OUTLINE = {
         "worldbook",
         "world-strategy"
       ],
-      "state": "draft"
+      "state": "sample"
     },
     {
       "id": "2.3",
@@ -324,7 +324,7 @@ window.OUTLINE = {
       "articles": [
         "preset"
       ],
-      "state": "draft"
+      "state": "group"
     },
     {
       "id": "2.3.1",
@@ -546,7 +546,7 @@ window.OUTLINE = {
       "articles": [
         "assembly"
       ],
-      "state": "draft"
+      "state": "group"
     },
     {
       "id": "3.7.1",
@@ -659,7 +659,7 @@ window.OUTLINE = {
         "assembly",
         "troubleshoot"
       ],
-      "state": "draft"
+      "state": "sample"
     },
     {
       "id": "4.1",
@@ -982,7 +982,7 @@ window.OUTLINE = {
       "articles": [
         "compact"
       ],
-      "state": "draft"
+      "state": "sample"
     },
     {
       "id": "6.4",

@@ -5,7 +5,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const link=id=>{const a=byId(id);return a?'<a href="#article/'+a.id+'">'+esc(a.title)+'</a>':""};
 const chips=ids=>'<div class="chips">'+[...new Set(ids)].map(link).join("")+'</div>';
 const sourceLink=k=>{const s=D.sources[k];return s?'<a href="'+esc(s.url)+'">'+esc(s.title)+' ↗</a>':""};
-function side(active){
+function legacySide(active){
   const q=search.value.trim().toLowerCase();
   tree.innerHTML=D.tiers.map((t,i)=>{
     const items=D.articles.filter(a=>a.tier===i&&(!q||[a.title,a.quick,a.deep,a.example,...(a.sections||[]).map(s=>s.heading+" "+s.text)].join(" ").toLowerCase().includes(q)));
@@ -20,7 +20,7 @@ navPanel.addEventListener("click",event=>{if(event.target.closest("a"))setMobile
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&mobileNav.getAttribute("aria-expanded")==="true"){setMobileNav(false);mobileNav.focus()}});
 document.getElementById("skip").addEventListener("click",event=>{event.preventDefault();main.focus();main.scrollIntoView({block:"start"})});
 function home(){
-  main.innerHTML='<section class="hero"><div><div class="eyebrow">Independent knowledge project / 0.5</div><h1>从玩酒馆，<br>到理解酒馆。</h1><p class="lead">从第一张人物卡，到理解模型真正收到的 Context。按你的问题探索，也可以从零系统学习。</p><div class="hero-actions"><a class="primary" href="#article/start">开始第一次游玩</a><a class="secondary" href="#article/token">从 Context 开始</a></div></div><div class="hero-model"><div class="eyebrow">Inside the context window</div><div class="context-stack"><div><strong>人物卡 · Worldbook</strong>角色与世界设定</div><div><strong>System Prompt · Preset</strong>生成规则</div><div class="dynamic"><strong>Guide · MVU · Tool Result</strong>按需提供的动态内容</div><div><strong>History</strong>此前的对话</div><div class="player"><strong>User</strong>我走向图书馆的地下室。</div></div><p class="muted">内容职责示意，非固定注入顺序。</p><a href="#article/assembly/deep">深入 Context Assembly ↗</a></div></section><div class="section-head"><h2>你想做什么？</h2><a href="#tree">系统知识树 →</a></div><div class="grid goal-grid">'+D.goals.map((g,i)=>'<a class="tile" href="#goal/'+i+'"><span class="index">0'+(i+1)+'</span><strong>'+esc(g[0])+'</strong><span>'+esc(g[1])+'</span><span class="arrow">→</span></a>').join("")+'</div><h2>从一个问题开始</h2><div class="faq">'+D.faq.map(([q,id])=>'<a href="#article/'+id+'">'+esc(q)+' →</a>').join("")+'</div><div class="section-head"><h2>完整学习路线</h2><a href="#tree">全部 '+D.articles.length+' 个节点 →</a></div><p class="muted">Tier 是推荐顺序，Quick / Deep 切换决定阅读深度。每篇文章都可以直接打开。</p><div class="grid">'+D.tiers.slice(1).map((t,i)=>'<a class="tile" href="#tier/'+(i+1)+'"><span class="index">TIER 0'+(i+1)+'</span><strong>'+esc(t)+'</strong><span>'+D.articles.filter(a=>a.tier===i+1).length+' 个知识节点</span></a>').join("")+'</div><p class="note">研究基准为固定 upstream commit。源码与项目文档已分级记录；没有连接真实 Tavern 对局或付费模型进行实验。<a href="#sources">查看证据与局限</a>。</p>';
+  main.innerHTML='<section class="hero"><div><div class="eyebrow">Independent knowledge project / 0.6</div><h1>从玩酒馆，<br>到理解酒馆。</h1><p class="lead">从第一张人物卡，到理解模型真正收到的 Context。按你的问题探索，也可以从零系统学习。</p><div class="hero-actions"><a class="primary" href="#article/start">开始第一次游玩</a><a class="secondary" href="#article/token">从 Context 开始</a></div></div><div class="hero-model"><div class="eyebrow">Inside the context window</div><div class="context-stack"><div><strong>人物卡 · Worldbook</strong>角色与世界设定</div><div><strong>System Prompt · Preset</strong>生成规则</div><div class="dynamic"><strong>Guide · MVU · Tool Result</strong>按需提供的动态内容</div><div><strong>History</strong>此前的对话</div><div class="player"><strong>User</strong>我走向图书馆的地下室。</div></div><p class="muted">内容职责示意，非固定注入顺序。</p><a href="#article/assembly/deep">深入 Context Assembly ↗</a></div></section><section class="featured-lessons"><div class="eyebrow">开始一节 · V0.6 教学样板</div><h2>先用 3 个实验理解酒馆</h2><div class="grid"><a class="tile" href="#chapter/1.2"><strong>01 · 模型接收了什么？</strong><span>Context Window · 从空白开始</span></a><a class="tile" href="#chapter/2.2"><strong>02 · 世界书如何选择资料？</strong><span>6 个子章节 · BM25 实验</span></a><a class="tile" href="#chapter/6.3"><strong>03 · 压缩值得吗？</strong><span>保留原文 · 费用推演</span></a><a class="tile" href="#chapter/3.7.6"><strong>真实请求 · 拆开来看</strong><span>45 条匿名消息的结构</span></a></div></section><div class="section-head"><h2>你想做什么？</h2><a href="#tree">系统知识树 →</a></div><div class="grid goal-grid">'+D.goals.map((g,i)=>'<a class="tile" href="#goal/'+i+'"><span class="index">0'+(i+1)+'</span><strong>'+esc(g[0])+'</strong><span>'+esc(g[1])+'</span><span class="arrow">→</span></a>').join("")+'</div><h2>从一个问题开始</h2><div class="faq">'+D.faq.map(([q,id])=>'<a href="#article/'+id+'">'+esc(q)+' →</a>').join("")+'</div><div class="section-head"><h2>完整学习路线</h2><a href="#tree">全部 '+O.nodes.length+' 个章节 →</a></div><p class="muted">Tier 是推荐顺序，Quick / Deep 切换决定阅读深度。每篇文章都可以直接打开。</p><div class="grid">'+D.tiers.slice(1).map((t,i)=>'<a class="tile" href="#tier/'+(i+1)+'"><span class="index">TIER 0'+(i+1)+'</span><strong>'+esc(t)+'</strong><span>'+O.nodes.filter(a=>a.id.split(".")[0]===String(i+1)).length+' 个编号章节</span></a>').join("")+'</div><p class="note">研究基准为固定 upstream commit。源码与项目文档已分级记录；没有连接真实 Tavern 对局或付费模型进行实验。<a href="#sources">查看证据与局限</a>。</p>';
 }
 function tile(a){return '<a class="tile" href="#article/'+a.id+'"><strong>'+esc(a.title)+'</strong><span>'+esc(a.quick)+'</span></a>'}
 function renderTree(tier){
@@ -106,15 +106,20 @@ function route(){
  setMobileNav(false);
  const [type,id,depth]=location.hash.slice(1).split("/");
  document.title="Tavern Knowledge · 从玩酒馆，到理解酒馆";
- side(type==="article"?id:"");
- if(type==="article")article(id,depth==="deep");
- else if(type==="tree")renderTree();
- else if(type==="tier")renderTree(+id);
+ side(type==="article"?id:type==="chapter"?id:"");
+ if(type==="chapter")renderChapter(id,depth==="deep");
+ else if(type==="article"&&lessonAlias(id))renderChapter(lessonAlias(id),depth==="deep");
+ else if(type==="article")article(id,depth==="deep");
+ else if(type==="tree")renderCurriculum();
+ else if(type==="tier")renderCurriculum(+id);
+ else if(type==="trace")renderChapter("3.7.6",true);
  else if(type==="sources")sources();
  else if(type==="glossary")glossary();
  else if(type==="goal")goal(+id);
  else home();
- window.scrollTo(0,0);
+ document.body.classList.toggle("reading",type==="chapter"||type==="article");
+ main.classList.remove("page-enter");void main.offsetWidth;main.classList.add("page-enter");
+ window.scrollTo({top:0,behavior:"instant"});
 }
 window.addEventListener("hashchange",route);
 document.getElementById("theme").onclick=()=>{document.body.classList.toggle("light");try{localStorage.setItem("theme",document.body.classList.contains("light")?"light":"dark")}catch{}};

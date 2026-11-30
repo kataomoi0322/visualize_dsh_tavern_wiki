@@ -4,13 +4,19 @@
 
 从玩酒馆，到理解酒馆。按问题快速找到答案，或沿 Tier 1–7 学习；核心文章提供 Quick Version / Deep Dive、例子、验证方法、关联章节及源码来源。
 
-## 当前交付
+## V0.6 当前交付
+- 恢复 68 个编号章节、388 个原始列表知识点及原始表格；见 [完整大纲](CURRICULUM.md)。
+- 新版 9 个教学样板页面：Context Window、世界书 6 个子章节、Compact、真实请求分析。其余 45 个旧知识节点保留作初稿参考，不声称全部完成。
+- Quick 逐步实验与全文切换、Deep Dive 目录与自测、BM25 评分实验、压缩保留预算及费用计算、匿名真实请求浏览器；专注模式与减少动画设置、触屏适配。
+- [匿名请求结构研究](research/REQUEST_CASE.md)，原始日志不公开。
+
+## V0.5 初稿与基础功能
 - 45 个知识节点，154 个深入小节；覆盖快速上手、排错、模型与上下文、核心资源、Agent 与 Harness、功能玩法、人物卡生态、性能费用和插件生态。
 - 需求导航、可搜索知识树、FAQ、Glossary、固定版本证据、动态上下文/世界书/Tool Calling/MVU/压缩示意、假设费用与压缩回本计算器。
 - 源码研究基准 [ef7c46c](https://github.com/flizzywine/dsh-tavern/commit/ef7c46c111f4c075aa654100e035d4e23642b909)。已阅读并核对部分代码与项目文档；尚未进行真实 Tavern 运行及付费模型实测。站点内容为第一版可审阅文章，不声称全面验证全部兼容性。
 
 ## 入口
-- [项目蓝图 V0.5 与 P01–P13](PROJECT.md)
+- [项目蓝图 V0.5 与 P01–P18](PROJECT.md)
 - [研究证据与未完成验证](research/EVIDENCE.md)
 - [术语规范](GLOSSARY.md)
 - [网站入口](docs/index.html)
